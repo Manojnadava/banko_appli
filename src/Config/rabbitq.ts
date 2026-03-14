@@ -12,13 +12,16 @@ await channel.assertQueue('otp-sent_queue',{durable:true});
 
 
 
+
+
 }
 
-export const sendMessageToQueue=  (queueName: string,data: any) : boolean=>{
+export const sendMessageToQueue=  (queueName: string,data: any) =>{
+
 
     const res= channel.sendToQueue(queueName,
         Buffer.from(JSON.stringify(data)),
         {persistent:true}
     )
-    return res
+
 }
